@@ -225,6 +225,9 @@
     }
 
     .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
@@ -232,6 +235,7 @@
       transition: all 0.3s ease;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .project-card::before {
@@ -514,7 +518,7 @@
     </div>
 
     <div class="project-grid">
-      <div class="project-card fade-up">
+      <a href="pages/mentalcare.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🧠</div>
           <div>
@@ -523,10 +527,10 @@
           </div>
         </div>
         <p class="project-desc">AI 바이오마커 기반 정신건강 조기예측 플랫폼. OECD 자살률 1위 국가의 정신건강 위기를 해결합니다.</p>
-        <a href="pages/mentalcare.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/edumate.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🤖</div>
           <div>
@@ -535,10 +539,10 @@
           </div>
         </div>
         <p class="project-desc">1:1 맞춤형 AI 튜터 휴머노이드. 지역/소득별 교육격차를 해소하고 모든 아이에게 동등한 기회를 제공합니다.</p>
-        <a href="pages/edumate.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/qudrug.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">⚛️</div>
           <div>
@@ -547,10 +551,10 @@
           </div>
         </div>
         <p class="project-desc">양자 시뮬레이션 기반 신약개발 플랫폼. 10년 걸리던 신약개발을 2년으로 단축합니다.</p>
-        <a href="pages/qudrug.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/seniorchip.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🔌</div>
           <div>
@@ -559,10 +563,10 @@
           </div>
         </div>
         <p class="project-desc">고령자 맞춤형 음성/제스처 인식 반도체. 1,400만 고령자의 디지털 소외를 해결합니다.</p>
-        <a href="pages/seniorchip.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/barrierfree.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">👁️</div>
           <div>
@@ -571,10 +575,10 @@
           </div>
         </div>
         <p class="project-desc">점자/음성 통합 유니버설 디스플레이. 260만 장애인의 정보 접근성을 혁신합니다.</p>
-        <a href="pages/barrierfree.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/energybank.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🔋</div>
           <div>
@@ -583,10 +587,10 @@
           </div>
         </div>
         <p class="project-desc">가정용 공유 배터리 시스템. 130만 에너지 빈곤 가구의 전기료 부담을 해결합니다.</p>
-        <a href="pages/energybank.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/cleanair.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🌬️</div>
           <div>
@@ -595,10 +599,10 @@
           </div>
         </div>
         <p class="project-desc">자가재생 공기정화 나노필터. 미세먼지와 실내공기질 문제를 근본적으로 해결합니다.</p>
-        <a href="pages/cleanair.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/peoplepower.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">⚡</div>
           <div>
@@ -607,10 +611,10 @@
           </div>
         </div>
         <p class="project-desc">소규모 분산형 에너지 그리드. 소멸 위기 지역의 에너지 자립을 실현합니다.</p>
-        <a href="pages/peoplepower.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/disastereye.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">🛰️</div>
           <div>
@@ -619,10 +623,10 @@
           </div>
         </div>
         <p class="project-desc">위성 기반 실시간 재난 감시 시스템. 기후위기 시대, 국민의 생명을 지킵니다.</p>
-        <a href="pages/disastereye.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
 
-      <div class="project-card fade-up">
+      <a href="pages/birthsolution.html" class="project-card fade-up">
         <div class="project-header">
           <div class="project-icon">👶</div>
           <div>
@@ -631,8 +635,8 @@
           </div>
         </div>
         <p class="project-desc">AI 기반 육아/돌봄 통합 플랫폼. 저출산 국가 위기를 기술로 해결합니다.</p>
-        <a href="pages/birthsolution.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
+        <span class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
