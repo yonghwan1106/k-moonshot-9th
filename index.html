@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-문샷 프로젝트 9차 제안서 | 국민 체감형 혁신 기술</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a1628;
+      --bg-card: #152238;
+      --bg-card-hover: #1a2d4a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.3);
+      --accent-cyan: #06b6d4;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(6, 182, 212, 0.1), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .header-logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section */
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .project-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .project-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: gap 0.3s;
+    }
+
+    .project-link:hover {
+      gap: 12px;
+    }
+
+    /* Difference Section */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 900px) {
+      .diff-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .diff-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .diff-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .diff-label {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .compare-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .compare-box.problem {
+      border-left: 4px solid var(--accent-rose);
+    }
+
+    .compare-box.solution {
+      border-left: 4px solid var(--accent-cyan);
+    }
+
+    .compare-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compare-box p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Policy Section */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .policy-grid { grid-template-columns: 1fr; }
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .policy-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .policy-badge.primary {
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--primary);
+    }
+
+    .policy-badge.success {
+      background: rgba(6, 182, 212, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .policy-badge.warning {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber);
+    }
+
+    .policy-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .policy-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 4px 0;
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-stats { grid-template-columns: 1fr; gap: 24px; }
+      .project-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-gradient"></div>
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="header-logo-icon">🚀</div>
+        <h1>K-문샷 프로젝트</h1>
+      </div>
+      <div class="header-badge">9차 제안서</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      K-문샷 프로젝트 대국민 공모전
+    </div>
+    <h1><span>내 삶을 바꾸는</span><br>기술 10선</h1>
+    <p class="hero-subtitle">기술이 아닌 사람에서 시작합니다. 국민이 직접 체감하는 문제 해결에 집중한 9차 제안서입니다.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat fade-up">
+        <span class="hero-stat-value">10</span>
+        <span class="hero-stat-label">혁신 프로젝트</span>
+      </div>
+      <div class="hero-stat fade-up">
+        <span class="hero-stat-value">5,200만</span>
+        <span class="hero-stat-label">예상 수혜 국민</span>
+      </div>
+      <div class="hero-stat fade-up">
+        <span class="hero-stat-value">47조</span>
+        <span class="hero-stat-label">예상 경제효과</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">10대 혁신 프로젝트</h2>
+    </div>
+
+    <div class="project-grid">
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🧠</div>
+          <div>
+            <div class="project-category">첨단바이오</div>
+            <div class="project-name">K-멘탈케어</div>
+          </div>
+        </div>
+        <p class="project-desc">AI 바이오마커 기반 정신건강 조기예측 플랫폼. OECD 자살률 1위 국가의 정신건강 위기를 해결합니다.</p>
+        <a href="pages/mentalcare.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🤖</div>
+          <div>
+            <div class="project-category">AI휴머노이드</div>
+            <div class="project-name">K-에듀메이트</div>
+          </div>
+        </div>
+        <p class="project-desc">1:1 맞춤형 AI 튜터 휴머노이드. 지역/소득별 교육격차를 해소하고 모든 아이에게 동등한 기회를 제공합니다.</p>
+        <a href="pages/edumate.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">⚛️</div>
+          <div>
+            <div class="project-category">양자</div>
+            <div class="project-name">K-큐드럭</div>
+          </div>
+        </div>
+        <p class="project-desc">양자 시뮬레이션 기반 신약개발 플랫폼. 10년 걸리던 신약개발을 2년으로 단축합니다.</p>
+        <a href="pages/qudrug.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🔌</div>
+          <div>
+            <div class="project-category">반도체</div>
+            <div class="project-name">K-시니어칩</div>
+          </div>
+        </div>
+        <p class="project-desc">고령자 맞춤형 음성/제스처 인식 반도체. 1,400만 고령자의 디지털 소외를 해결합니다.</p>
+        <a href="pages/seniorchip.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">👁️</div>
+          <div>
+            <div class="project-category">디스플레이</div>
+            <div class="project-name">K-배리어프리</div>
+          </div>
+        </div>
+        <p class="project-desc">점자/음성 통합 유니버설 디스플레이. 260만 장애인의 정보 접근성을 혁신합니다.</p>
+        <a href="pages/barrierfree.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🔋</div>
+          <div>
+            <div class="project-category">이차전지</div>
+            <div class="project-name">K-에너지뱅크</div>
+          </div>
+        </div>
+        <p class="project-desc">가정용 공유 배터리 시스템. 130만 에너지 빈곤 가구의 전기료 부담을 해결합니다.</p>
+        <a href="pages/energybank.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🌬️</div>
+          <div>
+            <div class="project-category">소재나노</div>
+            <div class="project-name">K-클린에어</div>
+          </div>
+        </div>
+        <p class="project-desc">자가재생 공기정화 나노필터. 미세먼지와 실내공기질 문제를 근본적으로 해결합니다.</p>
+        <a href="pages/cleanair.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">⚡</div>
+          <div>
+            <div class="project-category">미래에너지</div>
+            <div class="project-name">K-피플파워</div>
+          </div>
+        </div>
+        <p class="project-desc">소규모 분산형 에너지 그리드. 소멸 위기 지역의 에너지 자립을 실현합니다.</p>
+        <a href="pages/peoplepower.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">🛰️</div>
+          <div>
+            <div class="project-category">우주항공</div>
+            <div class="project-name">K-재난아이</div>
+          </div>
+        </div>
+        <p class="project-desc">위성 기반 실시간 재난 감시 시스템. 기후위기 시대, 국민의 생명을 지킵니다.</p>
+        <a href="pages/disastereye.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-header">
+          <div class="project-icon">👶</div>
+          <div>
+            <div class="project-category">기타</div>
+            <div class="project-name">K-저출산솔루션</div>
+          </div>
+        </div>
+        <p class="project-desc">AI 기반 육아/돌봄 통합 플랫폼. 저출산 국가 위기를 기술로 해결합니다.</p>
+        <a href="pages/birthsolution.html" class="project-link">상세 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Differentiation</div>
+      <h2 class="section-title">9차 제안서의 차별화</h2>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-card fade-up">
+        <div class="diff-icon">👤</div>
+        <div class="diff-label">국민 시각에서 출발</div>
+      </div>
+      <div class="diff-card fade-up">
+        <div class="diff-icon">📊</div>
+        <div class="diff-label">정책 연계 강화</div>
+      </div>
+      <div class="diff-card fade-up">
+        <div class="diff-icon">💡</div>
+        <div class="diff-label">직접 체감 효과</div>
+      </div>
+      <div class="diff-card fade-up">
+        <div class="diff-icon">🎯</div>
+        <div class="diff-label">사회 문제 해결</div>
+      </div>
+    </div>
+
+    <div class="compare-box problem fade-up">
+      <h3>❌ 기존 79건의 한계</h3>
+      <p>기술 개발 → 산업 경쟁력 → (간접적) 국민 혜택의 구조로, 국민이 직접 체감하기 어려운 제안들이 대부분이었습니다.</p>
+    </div>
+
+    <div class="compare-box solution fade-up">
+      <h3>✓ 9차 제안서의 접근</h3>
+      <p>국민 문제 → 기술 수단 → 직접 체감의 구조로, 정부의 'AI 민생 10대 프로젝트'와 직접 연계되는 제안들입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Policy Alignment</div>
+      <h2 class="section-title">정부 정책 연계</h2>
+    </div>
+
+    <div class="policy-grid">
+      <div class="policy-card fade-up">
+        <span class="policy-badge primary">AI 민생 10대 프로젝트</span>
+        <h4>"내 삶을 바꾸는 AI"</h4>
+        <p>국민이 직접 체감하는 AI 서비스 구현</p>
+      </div>
+      <div class="policy-card fade-up">
+        <span class="policy-badge success">국가 R&D 예산안</span>
+        <h4>"모두의 성장"</h4>
+        <p>R&D 성과의 사회적 확산 강조</p>
+      </div>
+      <div class="policy-card fade-up">
+        <span class="policy-badge warning">AI 액션플랜</span>
+        <h4>"기술주도 성장"</h4>
+        <p>과학기술 혁신으로 국가 경쟁력 강화</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">K-문샷 프로젝트 9차 제안서</div>
+    <p>제안자: 박용환 (크리에이티브 넥서스 대표)</p>
+    <p>제출일: 2026년 1월</p>
+    <p style="margin-top: 16px; opacity: 0.5;">본 웹사이트는 K-문샷 프로젝트 대국민 공모전 제안서의 상세 내용을 제공합니다.</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 50);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
